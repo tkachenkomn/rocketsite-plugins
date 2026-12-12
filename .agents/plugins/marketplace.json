@@ -1,0 +1,20 @@
+{
+  "name": "rocketsite-internal",
+  "interface": {
+    "displayName": "RocketSite — внутренние плагины"
+  },
+  "plugins": [
+    {
+      "name": "rocketsite",
+      "source": {
+        "source": "local",
+        "path": "./plugins/rocketsite-codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": "0.2.1",
+  "contractVersion": 1,
+  "skillDigest": "4ebc2520a672a847c2b01e4f08a7fd0975d756f3bf5b43342d3e93d145ac2fe0",
+  "endpoint": "https://rs.rocketlab.bz/mcp",
+  "clients": [
+    "codex",
+    "claude"
+  ]
+}

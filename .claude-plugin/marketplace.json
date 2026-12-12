@@ -1,0 +1,15 @@
+{
+  "name": "rocketsite-internal",
+  "owner": {
+    "name": "RocketSite"
+  },
+  "description": "Правка, публикация, коллекции, эксперименты и интеграции сайтов RocketSite.",
+  "plugins": [
+    {
+      "name": "rocketsite",
+      "source": "./plugins/rocketsite-claude",
+      "version": "0.2.1",
+      "description": "Правка, публикация, коллекции, эксперименты и интеграции сайтов RocketSite."
+    }
+  ]
+}

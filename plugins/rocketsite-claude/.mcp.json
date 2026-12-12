@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "rocketsite": {
+      "type": "http",
+      "url": "https://rs.rocketlab.bz/mcp",
+      "oauth": {
+        "scopes": "rocketsite:content"
+      }
+    }
+  }
+}
