@@ -8,7 +8,7 @@
     {
       "name": "rocketsite",
       "source": "./plugins/rocketsite-claude",
-      "version": "0.2.1",
+      "version": "0.4.0",
       "description": "Правка, публикация, коллекции, эксперименты и интеграции сайтов RocketSite."
     }
   ]

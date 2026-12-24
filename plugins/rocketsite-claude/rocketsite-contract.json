@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "pluginVersion": "0.2.1",
-  "skillDigest": "4ebc2520a672a847c2b01e4f08a7fd0975d756f3bf5b43342d3e93d145ac2fe0",
+  "pluginVersion": "0.4.0",
+  "skillDigest": "86aa984bce8c3e5bdedcd52015522ff04b4d8ed52eee9b0f33ad4e3c0097b7ac",
   "tools": [
     {
       "name": "identity_read",
@@ -130,8 +130,7 @@
         "required": [
           "idempotencyKey",
           "clientId",
-          "name",
-          "slug"
+          "name"
         ],
         "additionalProperties": false
       },
@@ -1153,7 +1152,7 @@
     },
     {
       "name": "site_domain_connect",
-      "description": "Подключить сохранённый публичный домен выбранного сайта на хостинге RocketSite: проверка владения (TXT _rocketsite) и единственной A-записи, сайт на сервере, сертификат Let's Encrypt, HTTPS. Публикацию содержимого не выполняет. demo — обязательный режим индексации (true — запретить индексацию). Без planId — план с текущим состоянием и нужными DNS-записями, с planId и idempotencyKey — поставить подключение в очередь; результат читать через site_domain_status",
+      "description": "Подключить сохранённый публичный домен выбранного сайта на хостинге RocketSite: проверка единственной A-записи, сайт на сервере, сертификат Let's Encrypt, HTTPS. Публикацию содержимого не выполняет. demo — обязательный режим индексации (true — запретить индексацию). Без planId — план с текущим состоянием и нужными DNS-записями, с planId и idempotencyKey — поставить подключение в очередь; результат читать через site_domain_status",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -1185,7 +1184,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Подключить сохранённый публичный домен выбранного сайта на хостинге RocketSite: проверка владения (TXT _rocketsite) и единственной A-записи, сайт на сервере, сертификат Let's Encrypt, HTTPS. Публикацию содержимого не выполняет. demo — обязательный режим индексации (true — запретить индексацию). Без planId — план с текущим состоянием и нужными DNS-записями, с planId и idempotencyKey — поставить подключение в очередь; результат читать через site_domain_status",
+        "title": "Подключить сохранённый публичный домен выбранного сайта на хостинге RocketSite: проверка единственной A-записи, сайт на сервере, сертификат Let's Encrypt, HTTPS. Публикацию содержимого не выполняет. demo — обязательный режим индексации (true — запретить индексацию). Без planId — план с текущим состоянием и нужными DNS-записями, с planId и idempotencyKey — поставить подключение в очередь; результат читать через site_domain_status",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -1194,7 +1193,7 @@
     },
     {
       "name": "site_domain_status",
-      "description": "Состояние подключения домена выбранного сайта: not_requested, queued, running, ready или failed с кодом и подсказкой; при необходимости — TXT-запись _rocketsite для DNS",
+      "description": "Состояние подключения домена выбранного сайта: not_requested, queued, running, ready или failed с кодом и подсказкой",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -1211,7 +1210,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Состояние подключения домена выбранного сайта: not_requested, queued, running, ready или failed с кодом и подсказкой; при необходимости — TXT-запись _rocketsite для DNS",
+        "title": "Состояние подключения домена выбранного сайта: not_requested, queued, running, ready или failed с кодом и подсказкой",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2927,7 +2926,7 @@
     },
     {
       "name": "publication_changes",
-      "description": "Что на выбранном сайте сохранено, но ещё не опубликовано: страницы (новые, изменённые, удалённые), записи коллекций, настройки, общие блоки; текущий публичный выпуск",
+      "description": "Что на выбранном сайте сохранено, но ещё не опубликовано: страницы (новые, изменённые, удалённые), записи коллекций, настройки, общие блоки. includeTargets добавляет targets с ревизиями для снятия и возврата на сайт.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -2936,6 +2935,9 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "includeTargets": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -2944,7 +2946,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Что на выбранном сайте сохранено, но ещё не опубликовано: страницы (новые, изменённые, удалённые), записи коллекций, настройки, общие блоки; текущий публичный выпуск",
+        "title": "Что на выбранном сайте сохранено, но ещё не опубликовано: страницы (новые, изменённые, удалённые), записи коллекций, настройки, общие блоки. includeTargets добавляет targets с ревизиями для снятия и возврата на сайт.",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2953,7 +2955,7 @@
     },
     {
       "name": "publication_prepare",
-      "description": "Подготовить выпуск сайта (кандидат публикации) из выбранных сохранённых изменений: mode content — страницы, удаления, записи, общие блоки; mode settings — только настройки сайта. Сайт не меняется до publication_apply. Без planId — план, с planId и idempotencyKey — подготовить",
+      "description": "Подготовить выпуск сайта (кандидат публикации) из выбранных сохранённых изменений: mode content — страницы, удаления, записи, общие блоки, поля и шаблоны разделов без записей (collectionIds из collectionDefinitions), переадресации (redirectIds из redirectOptions). Для pages и entries укажите action withdraw (снять без удаления) или publish (вернуть) из publication_changes с includeTargets. Mode settings — только настройки сайта. Сайт не меняется до publication_apply. Без planId — план, с planId и idempotencyKey — подготовить",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -2996,6 +2998,13 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 200
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "publish",
+                    "withdraw"
+                  ]
                 }
               },
               "required": [
@@ -3036,6 +3045,13 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 200
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "publish",
+                    "withdraw"
+                  ]
                 }
               },
               "required": [
@@ -3044,6 +3060,26 @@
                 "revision"
               ],
               "additionalProperties": false
+            }
+          },
+          "collectionIds": {
+            "default": [],
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "redirectIds": {
+            "default": [],
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
             }
           },
           "sharedBlockIds": {
@@ -3068,13 +3104,15 @@
           "pages",
           "removedPageIds",
           "entries",
+          "collectionIds",
+          "redirectIds",
           "sharedBlockIds",
           "composition"
         ],
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Подготовить выпуск сайта (кандидат публикации) из выбранных сохранённых изменений: mode content — страницы, удаления, записи, общие блоки; mode settings — только настройки сайта. Сайт не меняется до publication_apply. Без planId — план, с planId и idempotencyKey — подготовить",
+        "title": "Подготовить выпуск сайта (кандидат публикации) из выбранных сохранённых изменений: mode content — страницы, удаления, записи, общие блоки, поля и шаблоны разделов без записей (collectionIds из collectionDefinitions), переадресации (redirectIds из redirectOptions). Для pages и entries укажите action withdraw (снять без удаления) или publish (вернуть) из publication_changes с includeTargets. Mode settings — только настройки сайта. Сайт не меняется до publication_apply. Без planId — план, с planId и idempotencyKey — подготовить",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -3633,6 +3671,18 @@
                         "required": {
                           "type": "boolean"
                         },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
+                        },
                         "type": {
                           "type": "string",
                           "const": "text"
@@ -3661,6 +3711,18 @@
                         "required": {
                           "type": "boolean"
                         },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
+                        },
                         "type": {
                           "type": "string",
                           "const": "richText"
@@ -3688,6 +3750,18 @@
                         },
                         "required": {
                           "type": "boolean"
+                        },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
                         },
                         "type": {
                           "type": "string",
@@ -3727,6 +3801,18 @@
                         "required": {
                           "type": "boolean"
                         },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
+                        },
                         "type": {
                           "type": "string",
                           "const": "checkbox"
@@ -3755,6 +3841,18 @@
                         "required": {
                           "type": "boolean"
                         },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
+                        },
                         "type": {
                           "type": "string",
                           "const": "image"
@@ -3782,6 +3880,18 @@
                         },
                         "required": {
                           "type": "boolean"
+                        },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
                         },
                         "type": {
                           "type": "string",
@@ -3821,6 +3931,18 @@
                         "required": {
                           "type": "boolean"
                         },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
+                        },
                         "type": {
                           "type": "string",
                           "const": "date"
@@ -3849,6 +3971,18 @@
                         "required": {
                           "type": "boolean"
                         },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
+                        },
                         "type": {
                           "type": "string",
                           "const": "url"
@@ -3876,6 +4010,18 @@
                         },
                         "required": {
                           "type": "boolean"
+                        },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
                         },
                         "type": {
                           "type": "string",
@@ -3915,6 +4061,18 @@
                         },
                         "required": {
                           "type": "boolean"
+                        },
+                        "seoRole": {
+                          "type": "string",
+                          "enum": [
+                            "title",
+                            "description",
+                            "ogImage",
+                            "noindex",
+                            "author",
+                            "datePublished",
+                            "dateModified"
+                          ]
                         },
                         "type": {
                           "type": "string",
@@ -4827,7 +4985,7 @@
             "default": 14,
             "type": "integer",
             "minimum": 1,
-            "maximum": 28
+            "maximum": 3650
           }
         },
         "required": [

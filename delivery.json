@@ -1,7 +1,7 @@
 {
-  "version": "0.2.1",
+  "version": "0.4.0",
   "contractVersion": 1,
-  "skillDigest": "4ebc2520a672a847c2b01e4f08a7fd0975d756f3bf5b43342d3e93d145ac2fe0",
+  "skillDigest": "86aa984bce8c3e5bdedcd52015522ff04b4d8ed52eee9b0f33ad4e3c0097b7ac",
   "endpoint": "https://rs.rocketlab.bz/mcp",
   "clients": [
     "codex",
